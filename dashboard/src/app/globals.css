@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 244 245 242;
+  --card: 255 255 255;
+  --line: 227 230 224;
+  --ink: 24 33 30;
+  --mute: 104 115 110;
+  --brand: 16 122 90;
+  --danger: 200 55 55;
+  --ok: 16 122 90;
+  --warn: 196 130 20;
+}
+html.dark {
+  --bg: 12 17 15;
+  --card: 21 28 25;
+  --line: 40 51 47;
+  --ink: 232 238 235;
+  --mute: 141 154 148;
+  --brand: 64 196 150;
+  --danger: 240 112 112;
+  --ok: 64 196 150;
+  --warn: 232 170 70;
+}
+
+html { color-scheme: light; }
+html.dark { color-scheme: dark; }
+
+body {
+  @apply bg-bg text-ink antialiased;
+  font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, Tahoma, 'Noto Sans Arabic', sans-serif;
+  background-image: radial-gradient(60rem 30rem at 100% -10%, rgb(var(--brand) / 0.07), transparent 60%);
+  background-attachment: fixed;
+}
+
+::selection { background: rgb(var(--brand) / 0.25); }
+
+@layer components {
+  .card { @apply rounded-2xl border border-line bg-card shadow-soft; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-brand text-white shadow-sm hover:brightness-110 active:brightness-95; }
+  .btn-ghost { @apply btn border border-line bg-card hover:bg-line/50; }
+  .btn-danger { @apply btn bg-danger text-white hover:brightness-110; }
+  .btn-icon { @apply inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-card text-mute transition hover:bg-line/60 hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40; }
+  .input { @apply w-full rounded-xl border border-line bg-card px-3 py-2.5 text-sm outline-none transition placeholder:text-mute/70 focus:border-brand focus:ring-4 focus:ring-brand/15; }
+  .label { @apply mb-1.5 block text-xs font-medium text-mute; }
+  .th { @apply px-4 py-3 text-start text-[11px] font-semibold uppercase tracking-wider text-mute; }
+  .td { @apply px-4 py-3 text-sm; }
+  .row { @apply border-b border-line transition-colors last:border-0 hover:bg-line/30; }
+}
+
+@keyframes slide-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.animate-slide-up { animation: slide-up .25s ease-out both; }
+.animate-fade-in { animation: fade-in .15s ease-out both; }
