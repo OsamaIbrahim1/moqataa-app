@@ -4,7 +4,7 @@ import { SequelizeModule } from '@nestjs/sequelize';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { AdminModule, ProductModule, ReportModule, DenotionModule, CountryCodeModule, CompanyCodeModule } from './modules';
+import { AdminModule, ProductModule, ReportModule, DenotionModule, CountryCodeModule, CompanyCodeModule, UsersModule } from './modules';
 import * as env from './config';
 import { databaseConfig } from './config';
 import { models } from './DB/model-generation';
@@ -26,6 +26,7 @@ import { RequestLoggerMiddleware } from './common/middleware/request-logger.midd
     ProductModule,
     ReportModule,
     DenotionModule,
+    UsersModule
   ],
   controllers: [AppController],
   providers: [AppService, { provide: APP_GUARD, useClass: ThrottlerGuard }],
