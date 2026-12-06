@@ -10,7 +10,7 @@ This repository holds the server side:
 | Folder | What it is | Stack |
 |---|---|---|
 | [`backend`](backend) | REST API used by the mobile app and the dashboard | NestJS, TypeScript, MySQL, Sequelize, Swagger, Jest |
-| [`dashboard`](dashboard) | Admin dashboard for products, reports and barcodes | Next.js 14, TypeScript, Tailwind CSS, Vitest, Playwright |
+| [`dashboard`](dashboard) | Admin dashboard for products, reports and barcodes | Next.js 15, TypeScript, Tailwind CSS, Vitest, Playwright |
 
 ## Screenshots
 
