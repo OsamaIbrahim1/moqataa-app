@@ -82,4 +82,4 @@ Add `CORS_ORIGINS=http://localhost:3001` to the API `.env`. Details are in each 
 
 ## License
 
-MIT
+MIT, see [LICENSE](LICENSE).
