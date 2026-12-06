@@ -5,8 +5,8 @@ import { CountryCodeServices } from '../countryCode/services';
 import { countryCodeController } from '../countryCode/controller';
 
 @Module({
-    imports: [models],
-    providers: [CountryCodeServices, JwtService],
-    controllers: [countryCodeController],
+  imports: [models],
+  providers: [CountryCodeServices, JwtService],
+  controllers: [countryCodeController],
 })
-export class CountryCodeModule { }
+export class CountryCodeModule {}

@@ -1,1 +1,1 @@
-export * from './companyCode.controller'
+export * from './companyCode.controller';

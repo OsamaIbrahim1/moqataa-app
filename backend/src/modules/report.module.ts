@@ -5,8 +5,8 @@ import { ReportController } from '../Report/controller';
 import { ReportService } from '../Report/services';
 
 @Module({
-    imports: [models],
-    providers: [ReportService, JwtService],
-    controllers: [ReportController],
+  imports: [models],
+  providers: [ReportService, JwtService],
+  controllers: [ReportController],
 })
-export class ReportModule { }
+export class ReportModule {}

@@ -7,8 +7,8 @@ import { JwtService } from '@nestjs/jwt';
 import { SendEmailService } from '../common/services';
 
 @Module({
-    imports: [models],
-    providers: [UserService, SendEmailService, JwtService],
-    controllers: [UserController],
+  imports: [models],
+  providers: [UserService, SendEmailService, JwtService],
+  controllers: [UserController],
 })
-export class UsersModule { }
+export class UsersModule {}

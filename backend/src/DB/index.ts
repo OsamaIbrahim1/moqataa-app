@@ -1,1 +1,1 @@
-export * from './model-generation'
+export * from './model-generation';

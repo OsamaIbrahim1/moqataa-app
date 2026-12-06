@@ -5,8 +5,8 @@ import { DenotionController } from '../Denotion/controller';
 import { DenotionService } from '../Denotion/services';
 
 @Module({
-    imports: [models],
-    providers: [DenotionService, JwtService],
-    controllers: [DenotionController],
+  imports: [models],
+  providers: [DenotionService, JwtService],
+  controllers: [DenotionController],
 })
-export class DenotionModule { }
+export class DenotionModule {}

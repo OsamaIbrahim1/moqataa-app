@@ -5,8 +5,8 @@ import { ProductController } from '../Product/controller';
 import { JwtService } from '@nestjs/jwt';
 
 @Module({
-    imports: [models],
-    providers: [ProductService, JwtService],
-    controllers: [ProductController],
+  imports: [models],
+  providers: [ProductService, JwtService],
+  controllers: [ProductController],
 })
-export class ProductModule { }
+export class ProductModule {}

@@ -1,1 +1,1 @@
-export * from './denotion.controller'
+export * from './denotion.controller';

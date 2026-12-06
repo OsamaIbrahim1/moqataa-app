@@ -1,2 +1,2 @@
-export * from './app.environments'
-export * from './database.config'
+export * from './app.environments';
+export * from './database.config';

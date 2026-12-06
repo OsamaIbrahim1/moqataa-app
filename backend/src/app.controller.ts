@@ -5,7 +5,7 @@ import { AppService } from './app.service';
 @ApiExcludeController()
 @Controller()
 export class AppController {
-  constructor(private readonly appService: AppService) { }
+  constructor(private readonly appService: AppService) {}
 
   @Get()
   info() {
@@ -22,7 +22,10 @@ export class AppController {
   @Get('health/ready')
   async ready() {
     if (!(await this.appService.databaseUp())) {
-      throw new HttpException({ message: 'database is down', status: 503 }, 503);
+      throw new HttpException(
+        { message: 'database is down', status: 503 },
+        503,
+      );
     }
     return { status: 'ready', db: 'up' };
   }

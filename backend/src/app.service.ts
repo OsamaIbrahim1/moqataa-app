@@ -4,7 +4,7 @@ import { Sequelize } from 'sequelize-typescript';
 
 @Injectable()
 export class AppService {
-  constructor(@InjectConnection() private readonly sequelize: Sequelize) { }
+  constructor(@InjectConnection() private readonly sequelize: Sequelize) {}
 
   info() {
     return { name: 'moqataa-api', status: 'ok', docs: '/docs' };

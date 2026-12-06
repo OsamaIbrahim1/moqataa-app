@@ -15,18 +15,28 @@ async function bootstrap() {
       .setTitle('Moqataa API')
       .setDescription(
         'Boycott products API: products, company barcodes, country codes, reports and donations.\n\n' +
-        'Admin routes need the header `accesstoken: <PREFIX><jwt>`; the sign in response returns the token. ' +
-        'Press "Authorize" and paste it with the prefix (default `moqataa_`).',
+          'Admin routes need the header `accesstoken: <PREFIX><jwt>`; the sign in response returns the token. ' +
+          'Press "Authorize" and paste it with the prefix (default `moqataa_`).',
       )
       .setVersion('2.0')
-      .addApiKey({ type: 'apiKey', name: 'accesstoken', in: 'header' }, 'accesstoken')
+      .addApiKey(
+        { type: 'apiKey', name: 'accesstoken', in: 'header' },
+        'accesstoken',
+      )
       .build();
-    SwaggerModule.setup('docs', app, SwaggerModule.createDocument(app, config), { swaggerOptions: { persistAuthorization: true } });
+    SwaggerModule.setup(
+      'docs',
+      app,
+      SwaggerModule.createDocument(app, config),
+      { swaggerOptions: { persistAuthorization: true } },
+    );
   }
 
   app.enableShutdownHooks();
   await app.listen(env.PORT);
-  new Logger('Bootstrap').log(`listening on :${env.PORT}${env.SWAGGER_ENABLED ? ' (docs at /docs)' : ''}`);
+  new Logger('Bootstrap').log(
+    `listening on :${env.PORT}${env.SWAGGER_ENABLED ? ' (docs at /docs)' : ''}`,
+  );
 }
 
 bootstrap();

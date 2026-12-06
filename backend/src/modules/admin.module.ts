@@ -6,8 +6,8 @@ import { AdminController } from '../Admin/controller';
 import { AdminService } from '../Admin/services';
 
 @Module({
-    imports: [models],
-    providers: [AdminService, SendEmailService, JwtService],
-    controllers: [AdminController],
+  imports: [models],
+  providers: [AdminService, SendEmailService, JwtService],
+  controllers: [AdminController],
 })
-export class AdminModule { }
+export class AdminModule {}

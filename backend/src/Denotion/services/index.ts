@@ -1,1 +1,1 @@
-export * from './denotion.services'
+export * from './denotion.services';

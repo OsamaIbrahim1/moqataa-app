@@ -5,8 +5,8 @@ import { CompanyCodeService } from '../companyCode/services';
 import { CompanyCodeController } from '../companyCode/controller';
 
 @Module({
-    imports: [models],
-    providers: [CompanyCodeService, JwtService],
-    controllers: [CompanyCodeController],
+  imports: [models],
+  providers: [CompanyCodeService, JwtService],
+  controllers: [CompanyCodeController],
 })
-export class CompanyCodeModule { }
+export class CompanyCodeModule {}
