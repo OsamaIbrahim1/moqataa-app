@@ -7,7 +7,7 @@ export function LineChart({ data }: { data: { date: string; count: number }[] })
   const y = (v: number) => P.t + (1 - v / max) * (H - P.t - P.b);
   const pts = data.map((d, i) => `${x(i)},${y(d.count)}`).join(' ');
   const area = data.length ? `${x(0)},${H - P.b} ${pts} ${x(data.length - 1)},${H - P.b}` : '';
-  const ticks = [0, Math.ceil(max / 2), max];
+  const ticks = [...new Set([0, Math.ceil(max / 2), max])]; // max = 1 would give [0, 1, 1]: duplicate keys
   const step = Math.max(1, Math.ceil(data.length / 6));
   return (
     <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Reports per day" className="w-full">
