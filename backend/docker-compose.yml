@@ -22,6 +22,7 @@ services:
       DB_PASSWORD: root
       DB_NAME: moqataa
       DB_SYNC: "true"
+      DB_ALLOW_PUBLIC_KEY_RETRIEVAL: "true"
     ports: ["3000:3000"]
 
 volumes:

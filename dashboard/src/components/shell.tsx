@@ -47,7 +47,7 @@ function Logo() {
 
 export function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
-  const { admin, signOut } = useAuth();
+  const { admin, signOut, readOnly } = useAuth();
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [path]);
 
@@ -83,7 +83,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
             </span>
             <span className="min-w-0 leading-tight">
               <span dir="auto" className="block truncate text-sm font-medium">{admin?.name || 'Admin'}</span>
-              <span className="block truncate text-xs text-mute">{admin?.email}</span>
+              <span className="block truncate text-xs text-mute">{readOnly ? 'Demo · read-only' : admin?.email}</span>
             </span>
           </div>
           <ThemeToggle />

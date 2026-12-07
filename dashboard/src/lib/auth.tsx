@@ -8,10 +8,13 @@ interface Admin {
   name: string;
   email: string;
   image?: { secure_url?: string } | null;
+  role?: string;
 }
 interface AuthState {
   admin: Admin | null;
   ready: boolean;
+  /** the public demo account can look at everything but change nothing */
+  readOnly: boolean;
   signIn: (email: string, password: string) => Promise<void>;
   signOut: () => void;
 }
@@ -52,7 +55,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setAdmin(profile);
   }, []);
 
-  return <AuthContext.Provider value={{ admin, ready, signIn, signOut }}>{children}</AuthContext.Provider>;
+  return <AuthContext.Provider value={{ admin, ready, readOnly: admin?.role === 'demo', signIn, signOut }}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {

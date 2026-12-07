@@ -12,6 +12,19 @@ This repository holds the server side:
 | [`backend`](backend) | REST API used by the mobile app and the dashboard | NestJS, TypeScript, MySQL, Sequelize, Swagger, Jest |
 | [`dashboard`](dashboard) | Admin dashboard for products, reports and barcodes | Next.js 15, TypeScript, Tailwind CSS, Vitest, Playwright |
 
+## Live demo
+
+| | |
+|---|---|
+| Dashboard | https://moqataa.barakasoft.tech |
+| API | https://moqataa.barakasoft.tech/api |
+| Swagger docs | https://moqataa.barakasoft.tech/api/docs |
+
+Sign in to the dashboard with the **read-only demo account**: it can open every page, but cannot create, edit or delete anything (the API answers `403`, and the dashboard hides the buttons).
+
+- **Email:** `DEMO_EMAIL_HERE`
+- **Password:** `DEMO_PASSWORD_HERE`
+
 ## Screenshots
 
 Admin dashboard (light and dark mode):
@@ -47,7 +60,8 @@ API documentation (Swagger UI at `/docs`):
 
 - **Real product**: the API serves a Google Play app with 50K+ downloads; mobile routes and response shapes stay backward compatible.
 - **Secure by default**: JWT with role guards, invite-only admin sign up, login lockout (`429` + `Retry-After`), rate limiting, Helmet, CORS allow-list, validated DTOs, environment validation at start-up.
-- **Tested**: 15 API unit tests, 18 end-to-end API tests against a real MySQL, dashboard unit tests and Playwright tests. All of it runs in GitHub Actions.
+- **Tested**: 24 API unit tests, 21 end-to-end API tests against a real MySQL, dashboard unit tests and Playwright tests. All of it runs in GitHub Actions.
+- **Read-only demo role**: a `demo` account can read every admin route but is refused (`403`) on anything that writes, so the dashboard can be shown publicly without risk.
 - **Documented**: Swagger UI at `/docs`, health checks at `/health` and `/health/ready`, migrations in [`backend/migrations`](backend/migrations).
 - **Easy to run**: `docker compose` for MySQL (or the whole API), idempotent seed script with 117 products.
 
@@ -69,6 +83,7 @@ docker compose up -d db       # MySQL on port 3306 (change the port mapping if i
 # 2. API
 npm install
 npm run seed                  # tables, sample data and the first admin
+                              # (set DEMO_EMAIL and DEMO_PASSWORD first to also create the read-only demo account)
 npm run start:dev             # http://localhost:3000  (Swagger on /docs)
 
 # 3. dashboard (new terminal)
@@ -82,4 +97,4 @@ Add `CORS_ORIGINS=http://localhost:3001` to the API `.env`. Details are in each 
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT

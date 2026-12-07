@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { api, errorText } from '@/lib/api';
+import { useAuth } from '@/lib/auth';
 import { useAsync } from '@/lib/use-async';
 import { timeAgo } from '@/lib/format';
 import { Icon } from '@/components/icons';
@@ -9,6 +10,7 @@ import { Confirm, Empty, ErrorBox, PageHeader, Pager, Skeleton, useToast } from 
 interface Report { id: number; message: string; createdAt: string; product?: { id: number; name: string } }
 
 export default function ReportsPage() {
+  const { readOnly } = useAuth();
   const toast = useToast();
   const [page, setPage] = useState(1);
   const [toDelete, setToDelete] = useState<Report | null>(null);
@@ -48,7 +50,7 @@ export default function ReportsPage() {
                       <td className="td font-medium" dir="auto">{r.product?.name ?? '—'}</td>
                       <td className="td whitespace-nowrap text-mute">{timeAgo(r.createdAt)}</td>
                       <td className="td text-end">
-                        <button className="btn-icon hover:text-danger" aria-label="Delete" title="Delete" onClick={() => setToDelete(r)}><Icon name="trash" className="h-4 w-4" /></button>
+                        {!readOnly && <button className="btn-icon hover:text-danger" aria-label="Delete" title="Delete" onClick={() => setToDelete(r)}><Icon name="trash" className="h-4 w-4" /></button>}
                       </td>
                     </tr>
                   ))}

@@ -3,6 +3,8 @@ process.env.NODE_ENV = 'test';
 process.env.THROTTLE_DISABLED = process.env.THROTTLE_DISABLED || 'true';
 process.env.SECRET_LOGIN_TOKEN = process.env.SECRET_LOGIN_TOKEN || 'test-login-secret-0123456789';
 process.env.SECRET_VERIFICATION_TOKEN = process.env.SECRET_VERIFICATION_TOKEN || 'test-verify-secret-0123456789';
+// the throwaway test database is local (MySQL 8 in Docker or CI), so key retrieval is safe here
+process.env.DB_ALLOW_PUBLIC_KEY_RETRIEVAL = process.env.DB_ALLOW_PUBLIC_KEY_RETRIEVAL || 'true';
 process.env.PREFIX_LOGIN_TOKEN = 'moqataa_';
 process.env.ADMIN_INVITE_CODE = 'test-invite-code';
 process.env.MAX_LOGIN_ATTEMPTS = '3';

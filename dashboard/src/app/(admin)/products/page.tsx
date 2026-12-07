@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { useAuth } from '@/lib/auth';
 import { api, errorText } from '@/lib/api';
 import { useAsync } from '@/lib/use-async';
 import { isBoycott } from '@/lib/format';
@@ -12,6 +13,7 @@ interface Product {
 const SIZE = 12;
 
 export default function ProductsPage() {
+  const { readOnly } = useAuth();
   const [q, setQ] = useState('');
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('');
@@ -51,7 +53,7 @@ export default function ProductsPage() {
 
   return (
     <>
-      <PageHeader title="Products" subtitle="Everything the app can look up" action={<button className="btn-primary" onClick={() => setEditing('new')}><Icon name="plus" className="h-4 w-4" />Add product</button>} />
+      <PageHeader title="Products" subtitle="Everything the app can look up" action={readOnly ? undefined : <button className="btn-primary" onClick={() => setEditing('new')}><Icon name="plus" className="h-4 w-4" />Add product</button>} />
       <div className="mb-4 grid gap-3 sm:grid-cols-3">
         <div className="relative">
           <Icon name="search" className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-mute" />
@@ -92,8 +94,8 @@ export default function ProductsPage() {
                     <td className="td">{isBoycott(p.Boycott) ? <Badge tone="danger">Boycotted</Badge> : <Badge tone="ok">Not boycotted</Badge>}</td>
                     <td className="td whitespace-nowrap text-end">
                       <span className="inline-flex gap-2">
-                        <button className="btn-icon" aria-label="Edit" title="Edit" onClick={() => setEditing(p)}><Icon name="pencil" className="h-4 w-4" /></button>
-                        <button className="btn-icon hover:text-danger" aria-label="Delete" title="Delete" onClick={() => setToDelete(p)}><Icon name="trash" className="h-4 w-4" /></button>
+                        {!readOnly && <button className="btn-icon" aria-label="Edit" title="Edit" onClick={() => setEditing(p)}><Icon name="pencil" className="h-4 w-4" /></button>}
+                        {!readOnly && <button className="btn-icon hover:text-danger" aria-label="Delete" title="Delete" onClick={() => setToDelete(p)}><Icon name="trash" className="h-4 w-4" /></button>}
                       </span>
                     </td>
                   </tr>

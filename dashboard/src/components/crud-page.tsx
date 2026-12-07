@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { useAuth } from '@/lib/auth';
 import { api, errorText } from '@/lib/api';
 import { useAsync } from '@/lib/use-async';
 import { Icon } from '@/components/icons';
@@ -22,6 +23,7 @@ type Row = { id: number } & Record<string, string | number>;
 /** One list + create/edit/delete screen driven by a field list, used for the three small resources. */
 export function CrudPage({ cfg }: { cfg: Config }) {
   const { data, error, loading, reload } = useAsync(() => api<Row[]>(`${cfg.basePath}/${cfg.list}`).then((r) => r.data), [cfg.basePath]);
+  const { readOnly } = useAuth();
   const [editing, setEditing] = useState<Row | 'new' | null>(null);
   const [toDelete, setToDelete] = useState<Row | null>(null);
   const [busy, setBusy] = useState(false);
@@ -69,7 +71,7 @@ export function CrudPage({ cfg }: { cfg: Config }) {
   const current = editing && editing !== 'new' ? editing : null;
   return (
     <>
-      <PageHeader title={cfg.title} subtitle={cfg.subtitle} action={<button className="btn-primary" onClick={() => { setFormError(''); setEditing('new'); }}><Icon name="plus" className="h-4 w-4" />Add {cfg.singular}</button>} />
+      <PageHeader title={cfg.title} subtitle={cfg.subtitle} action={readOnly ? undefined : <button className="btn-primary" onClick={() => { setFormError(''); setEditing('new'); }}><Icon name="plus" className="h-4 w-4" />Add {cfg.singular}</button>} />
       {error ? <ErrorBox message={error} onRetry={reload} /> : loading && !data ? (
         <div className="card space-y-3 p-4">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-10" />)}</div>
       ) : (
@@ -83,8 +85,8 @@ export function CrudPage({ cfg }: { cfg: Config }) {
                     {cfg.fields.map((f) => <td key={f.key} className="td max-w-xs truncate" dir="auto">{row[f.key]}</td>)}
                     <td className="td whitespace-nowrap text-end">
                       <span className="inline-flex gap-2">
-                        <button className="btn-icon" aria-label="Edit" title="Edit" onClick={() => { setFormError(''); setEditing(row); }}><Icon name="pencil" className="h-4 w-4" /></button>
-                        <button className="btn-icon hover:text-danger" aria-label="Delete" title="Delete" onClick={() => setToDelete(row)}><Icon name="trash" className="h-4 w-4" /></button>
+                        {!readOnly && <button className="btn-icon" aria-label="Edit" title="Edit" onClick={() => { setFormError(''); setEditing(row); }}><Icon name="pencil" className="h-4 w-4" /></button>}
+                        {!readOnly && <button className="btn-icon hover:text-danger" aria-label="Delete" title="Delete" onClick={() => setToDelete(row)}><Icon name="trash" className="h-4 w-4" /></button>}
                       </span>
                     </td>
                   </tr>
