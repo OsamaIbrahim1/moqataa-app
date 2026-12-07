@@ -22,8 +22,8 @@ This repository holds the server side:
 
 Sign in to the dashboard with the **read-only demo account**: it can open every page, but cannot create, edit or delete anything (the API answers `403`, and the dashboard hides the buttons).
 
-- **Email:** `DEMO_EMAIL_HERE`
-- **Password:** `DEMO_PASSWORD_HERE`
+- **Email:** `demo@example.com`
+- **Password:** `DemoPass2026!`
 
 ## Screenshots
 
