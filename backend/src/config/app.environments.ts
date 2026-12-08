@@ -50,6 +50,7 @@ export const SMTP_USER = process.env.SMTP_USER;
 export const SMTP_PASS = process.env.SMTP_PASS;
 export const MAIL_FROM = process.env.MAIL_FROM || process.env.SMTP_USER;
 
+export const SWAGGER_SERVER_URL = process.env.SWAGGER_SERVER_URL || '';
 export const SWAGGER_ENABLED = bool(process.env.SWAGGER_ENABLED, !IS_PRODUCTION);
 export const STATS_TIMEZONE = process.env.STATS_TIMEZONE || 'Africa/Cairo';
 
