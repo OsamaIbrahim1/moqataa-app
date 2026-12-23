@@ -11,7 +11,6 @@ import {
   DenotionModule,
   CountryCodeModule,
   CompanyCodeModule,
-  UsersModule,
 } from './modules';
 import * as env from './config';
 import { databaseConfig } from './config';
@@ -27,14 +26,12 @@ import { RequestLoggerMiddleware } from './common/middleware/request-logger.midd
     }),
     SequelizeModule.forRoot(databaseConfig),
     models,
-    // UsersModule: not exposed yet (the app has no accounts)
     AdminModule,
     CountryCodeModule,
     CompanyCodeModule,
     ProductModule,
     ReportModule,
     DenotionModule,
-    UsersModule,
   ],
   controllers: [AppController],
   providers: [AppService, { provide: APP_GUARD, useClass: ThrottlerGuard }],

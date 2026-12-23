@@ -5,6 +5,7 @@ import { api, errorText } from '@/lib/api';
 import { useAsync } from '@/lib/use-async';
 import { isBoycott } from '@/lib/format';
 import { Icon } from '@/components/icons';
+import { ImportDialog } from '@/components/import-dialog';
 import { Avatar, Badge, Confirm, Empty, ErrorBox, Modal, PageHeader, Pager, Skeleton, useToast } from '@/components/ui';
 
 interface Product {
@@ -21,6 +22,7 @@ export default function ProductsPage() {
   const [page, setPage] = useState(1);
   const [editing, setEditing] = useState<Product | 'new' | null>(null);
   const [toDelete, setToDelete] = useState<Product | null>(null);
+  const [importing, setImporting] = useState(false);
   const [busy, setBusy] = useState(false);
   const toast = useToast();
 
@@ -53,7 +55,7 @@ export default function ProductsPage() {
 
   return (
     <>
-      <PageHeader title="Products" subtitle="Everything the app can look up" action={readOnly ? undefined : <button className="btn-primary" onClick={() => setEditing('new')}><Icon name="plus" className="h-4 w-4" />Add product</button>} />
+      <PageHeader title="Products" subtitle="Everything the app can look up" action={readOnly ? undefined : <div className="flex flex-wrap gap-2"><button className="btn-ghost" onClick={() => setImporting(true)}><Icon name="upload" className="h-4 w-4" />Import file</button><button className="btn-primary" onClick={() => setEditing('new')}><Icon name="plus" className="h-4 w-4" />Add product</button></div>} />
       <div className="mb-4 grid gap-3 sm:grid-cols-3">
         <div className="relative">
           <Icon name="search" className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-mute" />
@@ -107,6 +109,7 @@ export default function ProductsPage() {
           {data?.meta && <Pager page={data.meta.page} pages={data.meta.pages} onPage={setPage} />}
         </div>
       )}
+      {importing && <ImportDialog kind="products" onClose={() => setImporting(false)} onDone={() => { categories.reload(); reload(); }} />}
       {editing && <ProductForm product={editing === 'new' ? null : editing} onClose={() => setEditing(null)} onSaved={() => { setEditing(null); reload(); }} />}
       {toDelete && <Confirm title="Delete product" text={`“${toDelete.name}” and its reports will be removed.`} busy={busy} onYes={remove} onNo={() => setToDelete(null)} />}
     </>

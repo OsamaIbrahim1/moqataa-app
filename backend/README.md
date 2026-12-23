@@ -11,6 +11,8 @@ This folder is the REST API (NestJS + MySQL). The admin dashboard (Next.js) is i
 
 - Public, read-only endpoints used by the mobile app: product list, product details, create report
 - Admin API: products, reports, company codes, country codes, donations ("denotion") CRUD
+- Bulk import for products, company codes and country codes (`POST .../bulk`): up to 2000 rows per request, validated row by row, with a dry run and one transaction per import
+- No accounts for app users: the mobile app only reads public data and sends reports. Only admins (and the read-only demo account) sign in, to use the dashboard
 - Search, filter by category / country / boycott status, sort and optional pagination (`?page=1&size=20`)
 - Dashboard statistics endpoint (`GET /admin/stats`): totals, products by category, reports per day, most reported products
 - Security: JWT with role guards, invitation-only admin sign up, login lockout (HTTP 429 + `Retry-After`), rate limiting, Helmet, HPP, CORS allow-list, request validation with whitelist, environment validation at start-up
@@ -58,6 +60,19 @@ The e2e suite deletes the data of the database it runs on. Never point it at pro
 | Products | `GET /product/getAllProduct`, `getProductById/:id`, `categories`; admin: `createProduct`, `updateProduct/:id`, `deleteProduct/:id`, `uploadImage` |
 | Reports | `POST /report/createReport` (public); admin: `getAllReports`, `deleteReport/:id` |
 | Codes | `/companyCode/*`, `/countryCode/*`, `/denotion/*` |
+| Bulk import (admin) | `POST /product/bulk`, `POST /companyCode/bulk`, `POST /countryCode/bulk` |
+
+### Bulk import
+
+Body: `{ "rows": [ ... ], "mode": "skip" | "update", "dryRun": true | false }`. The dashboard reads the CSV, Excel or JSON file and sends the rows.
+
+| Resource | Row fields | A row already exists when |
+|---|---|---|
+| Product | `name`, `category`, `country`, `boycott` (نعم / لا, yes / no) required; `boycottReason`, `rate` (0 to 5), `image` (http link) optional | the name matches (case ignored) |
+| Company code | `name`, `barcodeNumber` | the barcode number matches |
+| Country code | `name`, `firstCode`, `lastCode` (a spreadsheet's missing leading zeros are restored: 30 becomes 030) | the name matches (case ignored) |
+
+`skip` (default) leaves existing rows alone; `update` changes them, and only the columns filled in the file. A new product without a rate gets 3, like the seed data. The answer lists the rows that failed validation or were skipped, with their spreadsheet row numbers. With `dryRun` nothing is written. Without it, the new and changed rows are saved in a single transaction. Only admins may import (the demo account gets `403`).
 
 Full details in Swagger.
 

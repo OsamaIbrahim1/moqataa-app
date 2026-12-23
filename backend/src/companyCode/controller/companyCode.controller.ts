@@ -1,5 +1,6 @@
 import { ApiSecurity, ApiTags } from '@nestjs/swagger';
 import {
+  Body,
   Controller,
   Delete,
   Get,
@@ -13,6 +14,7 @@ import { AuthGuard, RolesGuard } from '../../Guards';
 import { Role, Roles } from '../../utils';
 import { Request, Response } from 'express';
 import { CompanyCodeService } from '../services';
+import { BulkImportBodyDTO } from '../../DTO';
 
 @ApiTags('CompanyCode')
 @Controller('companyCode')
@@ -32,6 +34,25 @@ export class CompanyCodeController {
     res
       .status(200)
       .json({ message: 'CompanyCode created successfully', data: response });
+  }
+
+  //============================== bulk import ==============================//
+  @Post('bulk')
+  @ApiSecurity('accesstoken')
+  @UseGuards(RolesGuard)
+  @UseGuards(AuthGuard)
+  @Roles(Role.ADMIN)
+  async bulkImportController(
+    @Body() body: BulkImportBodyDTO,
+    @Req() req: Request,
+    @Res() res: Response,
+  ) {
+    const response = await this.companyCodeService.bulkImportService(
+      body,
+      (req as any).authUser.id,
+    );
+
+    res.status(200).json({ message: 'Import finished', data: response });
   }
 
   //============================== update companyCode ==============================//

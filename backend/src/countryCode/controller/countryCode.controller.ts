@@ -14,6 +14,7 @@ import { Request, Response } from 'express';
 import { AuthGuard, RolesGuard } from '../../Guards';
 import { Role, Roles } from '../../utils';
 import { CountryCodeServices } from '../services';
+import { BulkImportBodyDTO } from '../../DTO';
 
 @ApiTags('CountryCode')
 @Controller('countryCode')
@@ -75,6 +76,25 @@ export class countryCodeController {
     res
       .status(200)
       .json({ message: 'CountryCode deleted successfully', data: response });
+  }
+
+  //================================= bulk import =================================//
+  @Post('bulk')
+  @ApiSecurity('accesstoken')
+  @UseGuards(RolesGuard)
+  @UseGuards(AuthGuard)
+  @Roles(Role.ADMIN)
+  async bulkImportController(
+    @Body() body: BulkImportBodyDTO,
+    @Req() req: Request,
+    @Res() res: Response,
+  ) {
+    const response = await this.countryCodeServices.bulkImportService(
+      body,
+      (req as any).authUser.id,
+    );
+
+    res.status(200).json({ message: 'Import finished', data: response });
   }
 
   //================================= get countryCode by id =================================//

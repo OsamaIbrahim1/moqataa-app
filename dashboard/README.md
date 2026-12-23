@@ -9,6 +9,7 @@ More screenshots in the [main README](../README.md#screenshots).
 ## Features
 
 - Secure sign in (JWT), automatic sign out on `401`, clear message when the account is locked (`429`)
+- Import products, company codes and country codes from a CSV, Excel (.xlsx) or JSON file: pick the file, see what will be added, updated or skipped (and which rows have problems), then confirm. A template can be downloaded from the dialog. Arabic headers and Arabic CSV files saved by Excel are understood
 - **Overview**: totals, reports per day, boycott split, products by category, most reported products, latest reports (plain SVG charts, no chart library)
 - **Products**: search, category and status filters, server-side pagination, create / edit / delete, image upload (Cloudinary) or URL
 - **Reports**, **Company codes**, **Country codes**, **Donations**

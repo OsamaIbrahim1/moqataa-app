@@ -24,6 +24,11 @@ export function configureApp(app: INestApplication) {
   app.use(helmet());
   app.use(hpp());
   app.use(compression());
+  // imports send up to 2000 spreadsheet rows at once, so the "/bulk" routes get a bigger limit than the rest
+  const bulkJson = json({ limit: '2mb' });
+  app.use((req: any, res: any, next: any) =>
+    /\/bulk$/.test(req.path) ? bulkJson(req, res, next) : next(),
+  );
   app.use(json({ limit: '100kb' }));
   (app.getHttpAdapter().getInstance() as any).set('trust proxy', 1);
   return app;

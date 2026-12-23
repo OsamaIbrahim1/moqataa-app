@@ -21,6 +21,7 @@ import {
   addProductBodyDTO,
   updateProductBodyDTO,
   ListProductsQueryDTO,
+  BulkImportBodyDTO,
 } from '../../DTO';
 import { AuthGuard, RolesGuard, multerImages } from '../../Guards';
 import { Role, Roles } from '../../utils';
@@ -46,6 +47,25 @@ export class ProductController {
     res
       .status(200)
       .json({ message: 'Product created successfully', data: response });
+  }
+
+  //================================= bulk import =================================//
+  @Post('bulk')
+  @ApiSecurity('accesstoken')
+  @UseGuards(RolesGuard)
+  @UseGuards(AuthGuard)
+  @Roles(Role.ADMIN)
+  async bulkImportController(
+    @Body() body: BulkImportBodyDTO,
+    @Res() res: Response,
+    @Req() req: Request,
+  ) {
+    const response = await this.productService.bulkImportService(
+      body,
+      (req as any).authUser.id,
+    );
+
+    res.status(200).json({ message: 'Import finished', data: response });
   }
 
   //================================= update product =================================//

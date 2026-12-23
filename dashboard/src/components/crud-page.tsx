@@ -4,6 +4,8 @@ import { useAuth } from '@/lib/auth';
 import { api, errorText } from '@/lib/api';
 import { useAsync } from '@/lib/use-async';
 import { Icon } from '@/components/icons';
+import { ImportDialog } from '@/components/import-dialog';
+import type { ImportKind } from '@/lib/import';
 import { Confirm, Empty, ErrorBox, Modal, PageHeader, Skeleton, useToast } from '@/components/ui';
 
 export interface Field { key: string; label: string; type?: 'text' | 'number' | 'url'; min?: number; max?: number }
@@ -17,6 +19,8 @@ interface Config {
   remove: string;
   list: string;
   fields: Field[];
+  /** when set, the page gets an "Import file" button */
+  importKind?: ImportKind;
 }
 type Row = { id: number } & Record<string, string | number>;
 
@@ -26,6 +30,7 @@ export function CrudPage({ cfg }: { cfg: Config }) {
   const { readOnly } = useAuth();
   const [editing, setEditing] = useState<Row | 'new' | null>(null);
   const [toDelete, setToDelete] = useState<Row | null>(null);
+  const [importing, setImporting] = useState(false);
   const [busy, setBusy] = useState(false);
   const [formError, setFormError] = useState('');
   const toast = useToast();
@@ -71,7 +76,7 @@ export function CrudPage({ cfg }: { cfg: Config }) {
   const current = editing && editing !== 'new' ? editing : null;
   return (
     <>
-      <PageHeader title={cfg.title} subtitle={cfg.subtitle} action={readOnly ? undefined : <button className="btn-primary" onClick={() => { setFormError(''); setEditing('new'); }}><Icon name="plus" className="h-4 w-4" />Add {cfg.singular}</button>} />
+      <PageHeader title={cfg.title} subtitle={cfg.subtitle} action={readOnly ? undefined : <div className="flex flex-wrap gap-2">{cfg.importKind && <button className="btn-ghost" onClick={() => setImporting(true)}><Icon name="upload" className="h-4 w-4" />Import file</button>}<button className="btn-primary" onClick={() => { setFormError(''); setEditing('new'); }}><Icon name="plus" className="h-4 w-4" />Add {cfg.singular}</button></div>} />
       {error ? <ErrorBox message={error} onRetry={reload} /> : loading && !data ? (
         <div className="card space-y-3 p-4">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-10" />)}</div>
       ) : (
@@ -96,6 +101,7 @@ export function CrudPage({ cfg }: { cfg: Config }) {
           )}
         </div>
       )}
+      {importing && cfg.importKind && <ImportDialog kind={cfg.importKind} onClose={() => setImporting(false)} onDone={reload} />}
       {editing && (
         <Modal title={current ? `Edit ${cfg.singular}` : `Add ${cfg.singular}`} onClose={() => setEditing(null)}>
           <form onSubmit={save} className="space-y-4">

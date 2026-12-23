@@ -12,6 +12,13 @@ import {
   ListProductsQueryDTO,
 } from '../../DTO';
 import { Op } from 'sequelize';
+import { BulkImportBodyDTO } from '../../DTO';
+import { runBulkImport } from '../../bulk/bulk.runner';
+import {
+  DEFAULT_RATE,
+  normalizeProductRow,
+  productKey,
+} from '../../bulk/bulk.util';
 import { v2 as cloudinary } from 'cloudinary';
 import { promises as fsp } from 'fs';
 import * as env from '../../config';
@@ -241,6 +248,53 @@ export class ProductService {
       products: rows,
       meta: { total: count, page, pages: Math.max(1, Math.ceil(count / size)) },
     };
+  }
+
+  //====================================== bulk import ===================================//
+  /**
+   * Imports many products from a spreadsheet the dashboard already parsed.
+   * A product is "the same" when its name matches (case does not matter).
+   */
+  async bulkImportService(body: BulkImportBodyDTO, adminId: number) {
+    return runBulkImport({
+      model: this.productModel,
+      rows: body.rows,
+      mode: body.mode ?? 'skip',
+      dryRun: body.dryRun ?? false,
+      adminId,
+      normalize: normalizeProductRow,
+      keyOf: productKey,
+      findExisting: async (keys) => {
+        const found = await this.productModel.findAll({
+          where: { name: { [Op.in]: keys } },
+          attributes: ['id', 'name'],
+          raw: true,
+        });
+        return new Map(
+          found.map((p: any) => [String(p.name).toLowerCase(), p.id as number]),
+        );
+      },
+      forCreate: (v) => ({
+        name: v.name,
+        category: v.category,
+        country: v.country,
+        Boycott: v.Boycott,
+        boycottReason: v.boycottReason ?? null,
+        rate: v.rate ?? DEFAULT_RATE,
+        image: v.image ?? '',
+      }),
+      // only the columns that are filled in the file change, so an empty cell never erases a saved image or reason
+      forUpdate: (v) => ({
+        category: v.category,
+        country: v.country,
+        Boycott: v.Boycott,
+        ...(v.boycottReason !== undefined && {
+          boycottReason: v.boycottReason,
+        }),
+        ...(v.rate !== undefined && { rate: v.rate }),
+        ...(v.image !== undefined && { image: v.image }),
+      }),
+    });
   }
 
   //====================================== categories ===================================//

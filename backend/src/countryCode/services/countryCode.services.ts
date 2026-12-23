@@ -4,7 +4,11 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/sequelize';
+import { Op } from 'sequelize';
 import { CountryCode } from '../../DB/Schemas';
+import { BulkImportBodyDTO } from '../../DTO';
+import { runBulkImport } from '../../bulk/bulk.runner';
+import { countryKey, normalizeCountryRow } from '../../bulk/bulk.util';
 
 @Injectable()
 export class CountryCodeServices {
@@ -152,6 +156,36 @@ export class CountryCodeServices {
     }
 
     return countryCode;
+  }
+
+  //==================================== bulk import =================================//
+  /** A country code is "the same" when its name matches (case does not matter). */
+  async bulkImportService(body: BulkImportBodyDTO, adminId: number) {
+    return runBulkImport({
+      model: this.countryCode,
+      rows: body.rows,
+      mode: body.mode ?? 'skip',
+      dryRun: body.dryRun ?? false,
+      adminId,
+      normalize: normalizeCountryRow,
+      keyOf: countryKey,
+      findExisting: async (keys) => {
+        const found = await this.countryCode.findAll({
+          where: { name: { [Op.in]: keys } },
+          attributes: ['id', 'name'],
+          raw: true,
+        });
+        return new Map(
+          found.map((c: any) => [String(c.name).toLowerCase(), c.id as number]),
+        );
+      },
+      forCreate: (v) => ({
+        name: v.name,
+        firstCode: v.firstCode,
+        lastCode: v.lastCode,
+      }),
+      forUpdate: (v) => ({ firstCode: v.firstCode, lastCode: v.lastCode }),
+    });
   }
 
   //==================================== get all countryCode =================================//

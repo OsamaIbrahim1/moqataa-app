@@ -4,7 +4,11 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/sequelize';
+import { Op } from 'sequelize';
 import { CompanyCode } from '../../DB/Schemas';
+import { BulkImportBodyDTO } from '../../DTO';
+import { runBulkImport } from '../../bulk/bulk.runner';
+import { companyKey, normalizeCompanyRow } from '../../bulk/bulk.util';
 
 @Injectable()
 export class CompanyCodeService {
@@ -133,6 +137,32 @@ export class CompanyCodeService {
 
     return companyCode;
   }
+  //============================== bulk import ==============================//
+  /** A company code is "the same" when its barcode number matches. */
+  async bulkImportService(body: BulkImportBodyDTO, adminId: number) {
+    return runBulkImport({
+      model: this.companyCodeModel,
+      rows: body.rows,
+      mode: body.mode ?? 'skip',
+      dryRun: body.dryRun ?? false,
+      adminId,
+      normalize: normalizeCompanyRow,
+      keyOf: companyKey,
+      findExisting: async (keys) => {
+        const found = await this.companyCodeModel.findAll({
+          where: { barcodeNumber: { [Op.in]: keys.map(Number) } },
+          attributes: ['id', 'barcodeNumber'],
+          raw: true,
+        });
+        return new Map(
+          found.map((c: any) => [String(c.barcodeNumber), c.id as number]),
+        );
+      },
+      forCreate: (v) => ({ name: v.name, barcodeNumber: v.barcodeNumber }),
+      forUpdate: (v) => ({ name: v.name }),
+    });
+  }
+
   //============================== get all companyCode ==============================//
   /**
    * * get all company code
