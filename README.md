@@ -10,20 +10,20 @@ This repository holds the server side:
 | Folder | What it is | Stack |
 |---|---|---|
 | [`backend`](backend) | REST API used by the mobile app and the dashboard | NestJS, TypeScript, MySQL, Sequelize, Swagger, Jest |
-| [`dashboard`](dashboard) | Admin dashboard for products, reports and barcodes | Next.js 15, TypeScript, Tailwind CSS, Vitest, Playwright |
+| [`dashboard`](dashboard) | Admin dashboard for products, reports, barcodes and bulk import | Next.js 15, TypeScript, Tailwind CSS, Vitest, Playwright |
 
 ## Live demo
 
 | | |
 |---|---|
-| Dashboard | https://moqataa.barakasoft.tech |
-| API | https://moqataa.barakasoft.tech/api |
-| Swagger docs | https://moqataa.barakasoft.tech/api/docs |
+| Dashboard | https://moqataa-app.vercel.app |
+| API | https://moqataa-app.onrender.com |
+| Swagger docs | https://moqataa-app.onrender.com/docs |
+| Health check | https://moqataa-app.onrender.com/health |
 
-Sign in to the dashboard with the **read-only demo account**: it can open every page, but cannot create, edit or delete anything (the API answers `403`, and the dashboard hides the buttons).
+Hosted on free tiers: dashboard on **Vercel**, API on **Render** (Docker), database on **TiDB Cloud** (MySQL compatible, TLS). The API sleeps after 15 minutes without traffic, so the first request can take about a minute to wake it up.
 
-- **Email:** `demo@example.com`
-- **Password:** `DemoPass2026!`
+The dashboard has a **read-only demo role**: it can open every page, but cannot create, edit, import or delete anything (the API answers `403`). Ask me for the demo login, or run the project locally with your own demo account (see Quick start).
 
 ## Screenshots
 
@@ -60,10 +60,12 @@ API documentation (Swagger UI at `/docs`):
 
 - **Real product**: the API serves a Google Play app with 50K+ downloads; mobile routes and response shapes stay backward compatible.
 - **Secure by default**: JWT with role guards, invite-only admin sign up, login lockout (`429` + `Retry-After`), rate limiting, Helmet, CORS allow-list, validated DTOs, environment validation at start-up.
-- **Tested**: 24 API unit tests, 21 end-to-end API tests against a real MySQL, dashboard unit tests and Playwright tests. All of it runs in GitHub Actions.
+- **Bulk import**: upload a CSV, Excel (`.xlsx`) or JSON file in the dashboard to add or update products, company codes and country codes (up to 2000 rows). Every row is validated, a dry run shows the result first, and the import runs in one transaction.
+- **Tested**: API unit tests (Jest), end-to-end API tests against a real MySQL, dashboard unit tests (Vitest) and Playwright tests. All of it runs in GitHub Actions.
 - **Read-only demo role**: a `demo` account can read every admin route but is refused (`403`) on anything that writes, so the dashboard can be shown publicly without risk.
 - **Documented**: Swagger UI at `/docs`, health checks at `/health` and `/health/ready`, migrations in [`backend/migrations`](backend/migrations).
-- **Easy to run**: `docker compose` for MySQL (or the whole API), idempotent seed script with 117 products.
+- **Easy to run and deploy**: `docker compose` for MySQL (or the whole API), a Dockerfile for the API, optional TLS to the database (`DB_SSL=true`), idempotent seed script with 117 products.
+- **No accounts for app users**: the mobile app only reads public data and sends reports. Only admins (and the read-only demo account) sign in, to use the dashboard.
 
 ## Tests
 
@@ -98,3 +100,10 @@ Add `CORS_ORIGINS=http://localhost:3001` to the API `.env`. Details are in each 
 ## License
 
 MIT
+
+## Deploy (free tiers)
+
+1. **Database**: create a TiDB Cloud Starter cluster and a database named `moqataa`.
+2. **API** on Render: Docker web service, root directory `backend`. Set the variables from `backend/.env.example` in the Render dashboard (never in the repo), including `DB_SSL=true`, `CORS_ORIGINS=<dashboard URL>` and long random `SECRET_*` values.
+3. **Seed** once from your machine with the production variables set: `npm run build && npm run seed:prod`.
+4. **Dashboard** on Vercel: root directory `dashboard`, with `NEXT_PUBLIC_API_URL=<API URL>` and `NEXT_PUBLIC_TOKEN_PREFIX`. These two are read at build time, so redeploy after changing them.
