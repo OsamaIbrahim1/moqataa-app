@@ -23,7 +23,13 @@ This repository holds the server side:
 
 Hosted on free tiers: dashboard on **Vercel**, API on **Render** (Docker), database on **TiDB Cloud** (MySQL compatible, TLS). The API sleeps after 15 minutes without traffic, so the first request can take about a minute to wake it up.
 
-The dashboard has a **read-only demo role**: it can open every page, but cannot create, edit, import or delete anything (the API answers `403`). Ask me for the demo login, or run the project locally with your own demo account (see Quick start).
+### Try the dashboard
+
+Sign in with the **read-only demo account**. It can open every page but cannot create, edit, import or delete anything (the API answers `403`, and the dashboard hides the buttons).
+
+| Email | Password |
+|---|---|
+| `demo@example.com` | `DemoPass2026!` |
 
 ## Screenshots
 
